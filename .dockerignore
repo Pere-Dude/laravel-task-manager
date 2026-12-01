@@ -1,0 +1,47 @@
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea
+.vscode
+*.swp
+*~
+
+# Docs
+README.md
+*.md
+
+# Node / Composer
+node_modules
+vendor
+
+# Docker
+docker-compose*.yml
+compose*.yaml
+Dockerfile
+docker/nginx
+
+# Laravel runtime
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+bootstrap/cache/*
+*.log
+
+# PHPUnit / Pest
+.phpunit.result.cache
+.phpunit.cache
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
