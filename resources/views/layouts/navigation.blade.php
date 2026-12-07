@@ -18,6 +18,24 @@
                 </div>
             </div>
 
+            <div style="margin-left: auto;">
+                <form method="POST" action="{{ route('locale.update', 'en') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'en' ? 'font-bold underline' : '' }}">
+                        EN
+                    </button>
+                </form>
+
+                <form method="POST" action="{{ route('locale.update', 'ru') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'ru' ? 'font-bold underline' : '' }}">
+                        RU
+                    </button>
+                </form>
+
+                <div>Current locale: {{ app()->getLocale() }}</div>
+            </div>
+
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
