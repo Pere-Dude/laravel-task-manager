@@ -51,6 +51,8 @@
                                 <th class="text-left py-2">{{ __('Email') }}</th>
                                 <th class="text-left py-2">{{ __('Role') }}</th>
                                 <th class="text-left py-2">{{ __('Status') }}</th>
+
+                                <th class="text-left py-2">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,6 +67,34 @@
                                         @else
                                             <span class="text-red-600">{{ __('Inactive') }}</span>
                                         @endif
+                                    </td>
+
+                                    <td class="py-2">
+                                        @can('updateRole', $user)
+                                            <form method="POST" action="{{ route('admin.users.role.update', $user) }}" class="inline-flex gap-2">
+                                                @csrf
+                                                @method('PATCH')
+                                                <select name="role" class="border-gray-300 rounded text-sm">
+                                                    @foreach ($roles as $role)
+                                                        <option value="{{ $role->name }}" @selected($user->hasRole($role->name))>
+                                                            {{ ucfirst($role->name) }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <button type="submit" class="px-2 py-1 text-sm bg-blue-600 text-white rounded">
+                                                    {{ __('Save') }}
+                                                </button>
+                                            </form>
+
+                                            <form method="POST" action="{{ route('admin.users.status.update', $user) }}" class="inline">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="is_active" value="{{ $user->is_active ? '0' : '1' }}">
+                                                <button type="submit" class="px-2 py-1 text-sm rounded {{ $user->is_active ? 'bg-red-600 text-white' : 'bg-green-600 text-white' }}">
+                                                    {{ $user->is_active ? __('Deactivate') : __('Activate') }}
+                                                </button>
+                                            </form>
+                                        @endcan
                                     </td>
                                 </tr>
                             @empty

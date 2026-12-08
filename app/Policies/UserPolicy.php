@@ -33,11 +33,11 @@ class UserPolicy
 
     public function updateRole(User $user, User $target): bool
     {
-        return $user->hasRole('admin');
+        return $user->hasRole('admin') && $user->id !== $target->id;
     }
 
     public function updateStatus(User $user, User $target): bool
     {
-        return $user->hasRole('admin');
+        return $user->hasRole('admin') && $user->id !== $target->id;
     }
 }
