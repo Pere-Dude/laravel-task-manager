@@ -531,7 +531,7 @@ server: {
 | `composer cache not writable` | Нет `$HOME` для www-data | `mkdir /var/www/.composer && chown www-data` в Dockerfile |
 | `vendor does not exist` | Named volume от root | `chown vendor` в entrypoint |
 | Медленная работа файловой системы | Проект на `C:\` | В WSL2 backend; опционально переносить в `\\wsl$` |
-
+| docker compose ps показывает не все 9 сервисов Up | у части сервисов в compose.yaml нет restart: unless-stopped | Быстрый: docker compose up -d; Долгосрочный: restart: unless-stopped всем сервисам в compose.yaml, затем docker compose up -d --force-recreate. |
 ---
 
 ## 8. Чек-лист «здоровый проект»

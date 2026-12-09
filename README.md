@@ -1,9 +1,13 @@
 # TaskFlow
-
+⚠️ **Work in progress** — проект в активной разработке.
 Веб-приложение для управления задачами в небольшой команде.
 
 ## Стек
 Laravel 13 · MySQL 8.4 · Redis 7 · Horizon · Tailwind v3 · Alpine.js · Vite · Docker
+
+## Документация
+
+📘 [RUNBOOK](docs/RUNBOOK.md) — инфраструктура, команды, диагностика 
 
 ## Порты
 
@@ -11,7 +15,7 @@ Laravel 13 · MySQL 8.4 · Redis 7 · Horizon · Tailwind v3 · Alpine.js · Vit
 
 ## Быстрый старт
 ```bash
-git clone <repo-url> taskflow
+git clone https://github.com/Pere-Dude/laravel-task-manager taskflow
 cd taskflow
 cp .env.example .env            # Windows: copy .env.example .env
 docker compose up -d

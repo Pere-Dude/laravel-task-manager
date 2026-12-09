@@ -7,6 +7,7 @@ services:
       args:
         INSTALL_XDEBUG: "true"
     container_name: taskflow_app
+    restart: unless-stopped
     init: true
     volumes:
       - ./:/var/www/html
@@ -24,6 +25,7 @@ services:
   nginx:
     image: nginx:stable-alpine
     container_name: taskflow_nginx
+    restart: unless-stopped
     ports:
       - "8080:80"
     volumes:
@@ -86,7 +88,7 @@ services:
     container_name: taskflow_horizon
     init: true
     command: php artisan horizon
-    restart: on-failure:3
+    restart: unless-stopped
     volumes:
       - ./:/var/www/html
       - vendor:/var/www/html/vendor
@@ -104,7 +106,7 @@ services:
     container_name: taskflow_scheduler
     init: true
     command: php artisan schedule:work
-    restart: on-failure:3
+    restart: unless-stopped
     volumes:
       - ./:/var/www/html
       - vendor:/var/www/html/vendor
@@ -120,6 +122,7 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     container_name: taskflow_mailpit
+    restart: unless-stopped
     ports:
       - "8025:8025"  # web UI
       - "1025:1025"  # SMTP
@@ -138,7 +141,7 @@ services:
       sh -c "while [ ! -f package.json ]; do echo 'waiting for package.json'; sleep 2; done
       && npm install
       && npm run dev -- --host 0.0.0.0"
-    restart: on-failure:3
+    restart: unless-stopped
     networks: [taskflow]
 
 networks:
