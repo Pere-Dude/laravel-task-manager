@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'ttl_days' => env('INVITATION_TTL_DAYS', 7),
+    'ttl_days' => (int) env('INVITATION_TTL_DAYS', 7),
 ];
