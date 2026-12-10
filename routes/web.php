@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Admin\UserStatusController;
+use App\Http\Controllers\InvitationAcceptController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -23,7 +25,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
 });
 
+// Публичные (гость)
+Route::get('/invitations/{token}', [InvitationAcceptController::class, 'show'])->name('invitations.accept.show');
+Route::post('/invitations/{token}', [InvitationAcceptController::class, 'store'])->name('invitations.accept.store');
+
 Route::middleware(['auth', 'password.confirm'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('invitations', InvitationController::class)
+        ->only(['index', 'create', 'store', 'destroy']);
+
     Route::patch('/users/{user}/role', [UserRoleController::class, 'update'])
         ->name('users.role.update');
     Route::patch('/users/{user}/status', [UserStatusController::class, 'update'])

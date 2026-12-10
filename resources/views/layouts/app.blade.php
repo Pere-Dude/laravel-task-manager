@@ -34,6 +34,13 @@
                         {{ session('success') }}
                     </div>
                 @endif
+
+                @if (session('error'))
+                    <div class="max-w-7xl mx-auto mt-4 p-4 bg-red-100 text-red-800 rounded">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 @if ($errors->any())
                     <div class="max-w-7xl mx-auto mt-4 p-4 bg-red-100 text-red-800 rounded">
                         @foreach ($errors->all() as $error)

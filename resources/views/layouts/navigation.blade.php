@@ -21,6 +21,12 @@
                             {{ __('Users') }}
                         </x-nav-link>
                     @endcan
+
+                    @can('viewAny', App\Models\Invitation::class)
+                        <x-nav-link :href="route('admin.invitations.index')" :active="request()->routeIs('admin.invitations.*')">
+                            {{ __('invitation.index_title') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 

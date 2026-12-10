@@ -23,6 +23,14 @@
             </div>
 
             <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+                @if ($errors->any())
+                    <div class="max-w-md mx-auto mt-4 p-4 bg-red-100 text-red-800 rounded">
+                        @foreach ($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
+                @endif
+
                 {{ $slot }}
             </div>
         </div>
