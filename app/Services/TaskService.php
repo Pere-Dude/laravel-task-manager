@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\TaskStatus;
 use App\Exceptions\CannotAssignObserverException;
+use App\Exceptions\TaskStatusIsFinalException;
 use App\Models\Task;
 use App\Models\User;
 
@@ -29,14 +31,61 @@ class TaskService
 
         $task = Task::create([
             'author_id' => $author->id,
-            'title' => $data['title'],
-            'description' => $data['description'],
-            'status' => $data['status'],
-            'priority' => $data['priority'],
-            'assignee_id' => $data['assignee_id'] ?? null,
-            'due_date' => $data['due_date'] ?? null,
+            ...$data,
         ]);
 
+        // TODO: event(new TaskAssigned($task)); — итерация 8 (notifications)
+
         return $task;
+    }
+
+    public function update(Task $task, array $data): Task
+    {
+        if (array_key_exists('assignee_id', $data) && $data['assignee_id'] !== null) {
+            $assignee = User::find($data['assignee_id']);
+            if ($assignee && $assignee->hasRole('observer')) {
+                throw new CannotAssignObserverException;
+            }
+        }
+
+        $oldAssignee = $task->assignee_id;
+        $task->update($data);
+
+        if ($task->assignee_id !== $oldAssignee) {
+            // TODO: event(new TaskAssigned($task));
+        }
+
+        return $task;
+    }
+
+    public function changeStatus(Task $task, User $actor, TaskStatus $newStatus): Task
+    {
+        $oldStatus = $task->status;
+
+        if ($oldStatus->isFinal()) {
+            throw new TaskStatusIsFinalException($task);
+        }
+
+        $task->update(['status' => $newStatus]);
+
+        if ($task->status !== $oldStatus) {
+            // TODO: event(new TaskStatusChanged($task));
+        }
+
+        return $task->fresh();
+    }
+
+    public function softDelete(Task $task, User $actor): void
+    {
+        $task->update(['deleted_by_id' => $actor->id]);
+        $task->delete();
+        // TODO: event(new TaskDeleted($task, $actor)); — итерация 8
+    }
+
+    public function restore(Task $task): void
+    {
+        $task->restore();
+        $task->update(['deleted_by_id' => null]);
+        // TODO: event(new TaskRestored($task)); — итерация 8
     }
 }

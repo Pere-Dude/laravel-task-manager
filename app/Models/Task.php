@@ -10,7 +10,27 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property string $title
+ * @property string|null $description
+ * @property TaskStatus $status
+ * @property TaskPriority $priority
+ * @property int $author_id
+ * @property int|null $assignee_id
+ * @property Carbon|null $due_date
+ * @property Carbon|null $deleted_at
+ * @property int|null $deleted_by_id
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property-read User $author
+ * @property-read User|null $assignee
+ * @property-read User|null $deletedBy
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Comment> $comments
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $observers
+ */
 class Task extends Model
 {
     use SoftDeletes;
