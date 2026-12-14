@@ -40,4 +40,9 @@ return [
     'task_assignee' => 'Исполнитель',
     'task_due_date' => 'Срок',
     'created_at' => 'Создано',
+
+    'description' => 'Описание',
+    'unassigned' => 'Не назначен',
+    'comments' => 'Комментарии',
+    'no_comments' => 'Комментариев пока нет',
 ];

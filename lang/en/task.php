@@ -40,4 +40,9 @@ return [
     'task_assignee' => 'Assignee',
     'task_due_date' => 'Due date',
     'created_at' => 'Created at',
+
+    'description' => 'Description',
+    'unassigned' => 'Not assigned',
+    'comments' => 'Comments',
+    'no_comments' => 'No comments yet',
 ];

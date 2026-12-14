@@ -95,7 +95,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th class="text-left py-2" style="font-weight: 100;">
+                                <th class="text-left py-2 font-light text-gray-400">
                                     {{ __('task.task_status') }}
                                 </th>
                                 <th class="text-left py-2">
@@ -106,10 +106,10 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th class="text-left py-2" style="font-weight: 100;">
+                                <th class="text-left py-2 font-light text-gray-400">
                                     {{ __('task.task_author') }}
                                 </th>
-                                <th class="text-left py-2" style="font-weight: 100;">
+                                <th class="text-left py-2 font-light text-gray-400">
                                     {{ __('task.task_assignee') }}
                                 </th>
                                 <th class="text-left py-2">

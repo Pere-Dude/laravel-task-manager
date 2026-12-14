@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\TaskPriority;
 use App\Enums\TaskStatus;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -72,6 +73,15 @@ class TaskController extends Controller
     {
         $this->authorize('view', $task);
 
-        return view('tasks.show', compact('task'));
+        $task->load([
+            'author',
+            'assignee',
+            'observers',
+        ]);
+
+        $statuses = TaskStatus::cases();
+        $users = User::where('is_active', true)->get();
+
+        return view('tasks.show', compact('task', 'statuses', 'users'));
     }
 }
