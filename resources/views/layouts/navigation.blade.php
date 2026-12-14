@@ -27,6 +27,12 @@
                             {{ __('invitation.index_title') }}
                         </x-nav-link>
                     @endcan
+
+                    @can('viewAny', App\Models\Task::class)
+                        <x-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
+                            {{ __('task.index_title') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 

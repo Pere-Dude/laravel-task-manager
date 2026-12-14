@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\TaskPriority;
+use App\Enums\TaskStatus;
+use App\Models\Task;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class TaskController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $this->authorize('viewAny', Task::class);
+        $query = Task::visibleTo($request->user())->with(['author', 'assignee']);
+
+        if ($status = $request->query('status')) {
+            if (in_array($status, array_column(TaskStatus::cases(), 'value'), true)) {
+                $query->where('status', $status);
+            }
+        }
+
+        if ($priority = $request->query('priority')) {
+            if (in_array($priority, array_column(TaskPriority::cases(), 'value'), true)) {
+                $query->where('priority', $priority);
+            }
+        }
+
+        if ($search = $request->query('search')) {
+            $query->where(fn ($q) => $q
+                ->where('title', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%")
+            );
+        }
+
+        $currentTab = $request->query('tab', 'all');
+        if ($currentTab === 'mine') {
+            $query->mine($request->user());
+        } elseif ($currentTab === 'assigned') {
+            $query->where('assignee_id', $request->user()->id);
+        } elseif ($currentTab === 'observing') {
+            $query->whereHas('observers', fn ($q) => $q->where('users.id', $request->user()->id));
+        }
+
+        $allowedSorts = ['id', 'created_at', 'due_date', 'priority', 'title'];
+        $sort = in_array($request->query('sort'), $allowedSorts, true)
+            ? $request->query('sort')
+            : 'created_at';
+        $dir = in_array($request->query('dir'), ['asc', 'desc'], true)
+            ? $request->query('dir')
+            : 'desc';
+
+        $query->orderBy($sort, $dir);
+
+        $tasks = $query->paginate(20)->withQueryString();
+
+        $statuses = TaskStatus::cases();
+        $priorities = TaskPriority::cases();
+
+        return view('tasks.index', compact('tasks', 'statuses', 'priorities', 'currentTab'));
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', Task::class);
+
+        return view('tasks.create');
+    }
+
+    public function show(Task $task): View
+    {
+        $this->authorize('view', $task);
+
+        return view('tasks.show', compact('task'));
+    }
+}
