@@ -50,4 +50,5 @@ return [
     'Cancel' => 'Cancel',
     'cannot_assign_observer' => 'Cannot assign an observer as assignee.',
     'created_success' => 'Task ":title" created.',
+    'submitting' => 'Creating',
 ];

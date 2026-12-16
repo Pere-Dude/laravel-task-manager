@@ -22,7 +22,8 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
 
-                    <form method="POST" action="{{ route('tasks.store') }}" class="space-y-4">
+                    <form method="POST" action="{{ route('tasks.store') }}" class="space-y-4"
+                        x-data="{ submitting: false }" @submit="submitting = true">
                         @csrf
 
                         <div>
@@ -120,8 +121,10 @@
                         </div>
 
                         <div class="pt-4 flex gap-2">
-                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                                {{ __('task.submit') }}
+                            <button type="submit" :disabled="submitting"
+                                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span x-show="!submitting">{{ __('task.submit') }}</span>
+                                <span x-show="submitting">{{ __('task.submitting') }}...</span>
                             </button>
                             <a href="{{ route('tasks.index') }}" class="px-4 py-2 bg-gray-300 rounded">
                                 {{ __('common.Cancel') }}

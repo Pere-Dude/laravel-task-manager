@@ -50,4 +50,5 @@ return [
     'Cancel' => 'Отмена',
     'cannot_assign_observer' => 'Нельзя назначить наблюдателя исполнителем.',
     'created_success' => 'Задача ":title" создана.',
+    'submitting' => 'Создание',
 ];
