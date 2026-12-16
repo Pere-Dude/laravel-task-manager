@@ -45,4 +45,9 @@ return [
     'unassigned' => 'Не назначен',
     'comments' => 'Комментарии',
     'no_comments' => 'Комментариев пока нет',
+    'submit' => 'Создать задачу',
+    'back_to_list' => 'Назад к списку',
+    'Cancel' => 'Отмена',
+    'cannot_assign_observer' => 'Нельзя назначить наблюдателя исполнителем.',
+    'created_success' => 'Задача ":title" создана.',
 ];

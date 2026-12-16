@@ -4,8 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\TaskPriority;
 use App\Enums\TaskStatus;
+use App\Exceptions\CannotAssignObserverException;
+use App\Http\Requests\StoreTaskRequest;
 use App\Models\Task;
 use App\Models\User;
+use App\Services\TaskService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -66,7 +70,15 @@ class TaskController extends Controller
     {
         $this->authorize('create', Task::class);
 
-        return view('tasks.create');
+        $users = User::where('is_active', true)
+            ->whereDoesntHave('roles', fn ($q) => $q->where('name', 'observer'))
+            ->orderBy('name')
+            ->get();
+
+        $statuses = TaskStatus::cases();
+        $priorities = TaskPriority::cases();
+
+        return view('tasks.create', compact('users', 'statuses', 'priorities'));
     }
 
     public function show(Task $task): View
@@ -83,5 +95,18 @@ class TaskController extends Controller
         $users = User::where('is_active', true)->get();
 
         return view('tasks.show', compact('task', 'statuses', 'users'));
+    }
+
+    public function store(StoreTaskRequest $request, TaskService $service): RedirectResponse
+    {
+        try {
+            $task = $service->create($request->user(), $request->validated());
+        } catch (CannotAssignObserverException) {
+            return back()->withInput()
+                ->withErrors(['assignee_id' => __('task.cannot_assign_observer')]);
+        }
+
+        return redirect()->route('tasks.show', $task)
+            ->with('success', __('task.created_success', ['title' => $task->title]));
     }
 }

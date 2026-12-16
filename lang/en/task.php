@@ -45,4 +45,9 @@ return [
     'unassigned' => 'Not assigned',
     'comments' => 'Comments',
     'no_comments' => 'No comments yet',
+    'submit' => 'Submit',
+    'back_to_list' => 'Back to list',
+    'Cancel' => 'Cancel',
+    'cannot_assign_observer' => 'Cannot assign an observer as assignee.',
+    'created_success' => 'Task ":title" created.',
 ];
