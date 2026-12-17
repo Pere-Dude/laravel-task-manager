@@ -16,6 +16,12 @@
                         </a>
                     @endcan
 
+                    @can('viewTrash', App\Models\Task::class)
+                        <a href="{{ route('admin.tasks.trash') }}" class="inline-block px-4 py-2 bg-gray-500 text-white rounded">
+                            {{ __('task.trash') }}
+                        </a>
+                    @endcan
+
                     {{-- Вкладки --}}
                     @php
                         $currentTab = request('tab', 'all');

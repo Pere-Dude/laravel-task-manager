@@ -58,4 +58,16 @@ return [
     'status_updated' => 'Status updated.',
     'save' => 'Save',
     'change_status' => 'Change status',
+
+    'delete' => 'Delete',
+    'deleted_success' => 'Task ":title" deleted.',
+    'restore' => 'Restore',
+    'restored_success' => 'Task ":title" restored.',
+    'trash' => 'Trash',
+    'trash_title' => 'Trash',
+    'no_trash' => 'No deleted tasks.',
+    'confirm_delete' => 'Delete this task?',
+    'deleted_by' => 'Deleted by',
+    'deleted_at' => 'Deleted at',
+    'actions' => 'Actions',
 ];

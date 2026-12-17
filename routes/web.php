@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\InvitationController;
+use App\Http\Controllers\Admin\TaskTrashController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Admin\UserStatusController;
 use App\Http\Controllers\InvitationAcceptController;
@@ -33,6 +34,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
     Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::patch('/tasks/{task}/status', [TaskStatusController::class, 'update'])->middleware('throttle:20,1')->name('tasks.status.update');
+
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 });
 
 // Публичные (гость)
@@ -47,6 +50,9 @@ Route::middleware(['auth', 'password.confirm'])->prefix('admin')->name('admin.')
         ->name('users.role.update');
     Route::patch('/users/{user}/status', [UserStatusController::class, 'update'])
         ->name('users.status.update');
+
+    Route::get('/tasks/trash', [TaskTrashController::class, 'index'])->name('tasks.trash');
+    Route::post('/tasks/{task}/restore', [TaskTrashController::class, 'restore'])->withTrashed()->name('tasks.restore');
 });
 
 Route::post('/locale/{locale}', [LocaleController::class, 'update'])

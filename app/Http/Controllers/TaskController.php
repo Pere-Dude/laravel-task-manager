@@ -139,4 +139,13 @@ class TaskController extends Controller
         return redirect()->route('tasks.show', $task)
             ->with('success', __('task.updated_success', ['title' => $task->title]));
     }
+
+    public function destroy(Request $request, Task $task, TaskService $service): RedirectResponse
+    {
+        $this->authorize('delete', $task);
+        $service->softDelete($task, $request->user());
+
+        return redirect()->route('tasks.index')
+            ->with('success', __('task.deleted_success', ['title' => $task->title]));
+    }
 }

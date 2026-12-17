@@ -49,4 +49,9 @@ class TaskPolicy
     {
         return $user->hasAnyRole(['admin', 'manager', 'executor']);
     }
+
+    public function viewTrash(User $user): bool
+    {
+        return $user->hasRole('admin');
+    }
 }

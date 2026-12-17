@@ -58,4 +58,16 @@ return [
     'status_updated' => 'Статус обновлён.',
     'save' => 'Сохранить',
     'change_status' => 'Изменить статус',
+
+    'delete' => 'Удалить',
+    'deleted_success' => 'Задача ":title" удалена.',
+    'restore' => 'Восстановить',
+    'restored_success' => 'Задача ":title" восстановлена.',
+    'trash' => 'Корзина',
+    'trash_title' => 'Корзина',
+    'no_trash' => 'Удалённых задач нет.',
+    'confirm_delete' => 'Удалить эту задачу?',
+    'deleted_by' => 'Удалил',
+    'deleted_at' => 'Удалено',
+    'actions' => 'Действия',
 ];

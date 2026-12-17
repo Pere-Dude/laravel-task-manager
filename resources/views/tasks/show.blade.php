@@ -62,13 +62,24 @@
                     </dl>
 
                     <div class="mt-6 pt-6 border-t">
-                        @can('update', $task)
-                            <div class="mb-4">
-                                <a href="{{ route('tasks.edit', $task) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                                    {{ __('task.edit') }}
-                                </a>
-                            </div>
-                        @endcan
+                        <div class="mb-4">
+                            @can('update', $task)
+                                    <a href="{{ route('tasks.edit', $task) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                                        {{ __('task.edit') }}
+                                    </a>
+                            @endcan
+
+                            @can('delete', $task)
+                                <form method="POST" action="{{ route('tasks.destroy', $task) }}" class="inline"
+                                    x-data @submit.prevent="if (confirm('{{ __('task.confirm_delete') }}')) $el.submit()">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded ms-3 hover:bg-red-700">
+                                        {{ __('task.delete') }}
+                                    </button>
+                                </form>
+                            @endcan
+                        </div>
 
                         @can('changeStatus', $task)
                             <div>
@@ -88,6 +99,8 @@
                                 </form>
                             </div>
                         @endcan
+
+                    
                     </div>
                 </div>
             </div>
