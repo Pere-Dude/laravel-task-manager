@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Enums\TaskStatus;
 use App\Exceptions\CannotAssignObserverException;
-use App\Exceptions\TaskStatusIsFinalException;
 use App\Models\Task;
 use App\Models\User;
 
@@ -49,22 +48,24 @@ class TaskService
         }
 
         $oldAssignee = $task->assignee_id;
+        $oldStatus = $task->status;
+
         $task->update($data);
 
         if ($task->assignee_id !== $oldAssignee) {
             // TODO: event(new TaskAssigned($task));
         }
 
-        return $task;
+        if ($task->status !== $oldStatus) {
+            // TODO: event(new TaskStatusChanged($task));
+        }
+
+        return $task->fresh();
     }
 
     public function changeStatus(Task $task, User $actor, TaskStatus $newStatus): Task
     {
         $oldStatus = $task->status;
-
-        if ($oldStatus->isFinal()) {
-            throw new TaskStatusIsFinalException($task);
-        }
 
         $task->update(['status' => $newStatus]);
 

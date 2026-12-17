@@ -51,4 +51,11 @@ return [
     'cannot_assign_observer' => 'Нельзя назначить наблюдателя исполнителем.',
     'created_success' => 'Задача ":title" создана.',
     'submitting' => 'Создание',
+
+    'edit' => 'Редактировать',
+    'edit_title' => 'Редактировать задачу',
+    'updated_success' => 'Задача ":title" обновлена.',
+    'status_updated' => 'Статус обновлён.',
+    'save' => 'Сохранить',
+    'change_status' => 'Изменить статус',
 ];

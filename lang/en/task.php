@@ -51,4 +51,11 @@ return [
     'cannot_assign_observer' => 'Cannot assign an observer as assignee.',
     'created_success' => 'Task ":title" created.',
     'submitting' => 'Creating',
+
+    'edit' => 'Edit',
+    'edit_title' => 'Edit task',
+    'updated_success' => 'Task ":title" updated.',
+    'status_updated' => 'Status updated.',
+    'save' => 'Save',
+    'change_status' => 'Change status',
 ];

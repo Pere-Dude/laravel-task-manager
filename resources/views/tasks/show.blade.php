@@ -18,6 +18,10 @@
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
+            <div class="mb-4">
+                <a href="{{ route('tasks.index') }}" class="text-blue-600 hover:underline">← {{ __('task.back_to_list') }}</a>
+            </div>
+
             {{-- Мета-информация --}}
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
@@ -56,6 +60,35 @@
                             <dd class="font-medium">{{ $task->created_at->format('d.m.Y H:i') }}</dd>
                         </div>
                     </dl>
+
+                    <div class="mt-6 pt-6 border-t">
+                        @can('update', $task)
+                            <div class="mb-4">
+                                <a href="{{ route('tasks.edit', $task) }}" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                                    {{ __('task.edit') }}
+                                </a>
+                            </div>
+                        @endcan
+
+                        @can('changeStatus', $task)
+                            <div>
+                                <form method="POST" action="{{ route('tasks.status.update', $task) }}" class="inline-flex gap-2 items-center">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="status" class="border-gray-300 rounded dark:bg-gray-700 dark:text-gray-100">
+                                        @foreach ($statuses as $status)
+                                            <option value="{{ $status->value }}" @selected($task->status->value === $status->value)>
+                                                {{ $status->label() }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="px-3 py-1 bg-blue-600 text-white rounded text-sm">
+                                        {{ __('task.change_status') }}
+                                    </button>
+                                </form>
+                            </div>
+                        @endcan
+                    </div>
                 </div>
             </div>
 

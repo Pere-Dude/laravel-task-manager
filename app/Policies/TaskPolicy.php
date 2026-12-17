@@ -44,4 +44,9 @@ class TaskPolicy
     {
         return $user->hasRole('admin');
     }
+
+    public function assign(User $user): bool
+    {
+        return $user->hasAnyRole(['admin', 'manager', 'executor']);
+    }
 }

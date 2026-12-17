@@ -6,6 +6,7 @@ use App\Enums\TaskPriority;
 use App\Enums\TaskStatus;
 use App\Exceptions\CannotAssignObserverException;
 use App\Http\Requests\StoreTaskRequest;
+use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\TaskService;
@@ -108,5 +109,34 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.show', $task)
             ->with('success', __('task.created_success', ['title' => $task->title]));
+    }
+
+    public function edit(Task $task): View
+    {
+        $this->authorize('update', $task);
+        $task->load(['author', 'assignee']);
+
+        $users = User::where('is_active', true)
+            ->whereDoesntHave('roles', fn ($q) => $q->where('name', 'observer'))
+            ->orderBy('name')
+            ->get();
+
+        $statuses = TaskStatus::cases();
+        $priorities = TaskPriority::cases();
+
+        return view('tasks.edit', compact('task', 'users', 'statuses', 'priorities'));
+    }
+
+    public function update(UpdateTaskRequest $request, Task $task, TaskService $service): RedirectResponse
+    {
+        try {
+            $task = $service->update($task, $request->validated());
+        } catch (CannotAssignObserverException) {
+            return back()->withInput()
+                ->withErrors(['assignee_id' => __('task.cannot_assign_observer')]);
+        }
+
+        return redirect()->route('tasks.show', $task)
+            ->with('success', __('task.updated_success', ['title' => $task->title]));
     }
 }
