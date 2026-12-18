@@ -25,3 +25,6 @@ docker compose run --rm node npm install
 docker compose run --rm node npm run build
 docker compose exec app rm -f public/hot
 
+## После перезагрузки Docker пересобирать не нужно. Достаточно команды
+docker compose up -d
+
