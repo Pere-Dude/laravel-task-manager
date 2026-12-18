@@ -105,6 +105,61 @@
                 </div>
             </div>
 
+            {{-- Наблюдатели --}}
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="text-lg font-semibold mb-3">{{ __('task.observers') }}</h3>
+
+                    {{-- Список текущих --}}
+                    @if($task->observers->isNotEmpty())
+                        <ul class="space-y-2 mb-4">
+                            @foreach($task->observers as $observer)
+                                <li class="flex items-center gap-2">
+                                    <span>{{ $observer->name }} <span class="text-gray-500 text-sm">({{ $observer->email }})</span></span>
+
+                                    @can('manageObservers', $task)
+                                        <form method="POST" action="{{ route('tasks.observers.destroy', [$task, $observer]) }}" class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-red-600 hover:text-red-800 text-sm" title="{{ __('task.remove_observer') }}">
+                                                ×
+                                            </button>
+                                        </form>
+                                    @endcan
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="text-gray-400 italic mb-4">{{ __('task.no_observers') }}</p>
+                    @endif
+
+                    {{-- Форма добавления --}}
+                    @can('manageObservers', $task)
+                        <form method="POST" action="{{ route('tasks.observers.store', $task) }}" class="flex gap-2 items-center">
+                            @csrf
+                            <select name="user_id" class="border-gray-300 rounded dark:bg-gray-700 dark:text-gray-100">
+                                <option value="">{{ __('task.select_observer') }}</option>
+                                @php
+                                    $currentIds = $task->observers->pluck('id')->toArray();
+                                    $availableUsers = $users->whereNotIn('id', $currentIds)
+                                        ->where('id', '!=', $task->author_id)
+                                        ->where('id', '!=', $task->assignee_id);
+                                @endphp
+                                @foreach($availableUsers as $user)
+                                    <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
+                            <button type="submit" class="px-3 py-1 bg-blue-600 text-white rounded text-sm">
+                                {{ __('task.add_observer') }}
+                            </button>
+                        </form>
+                        @error('user_id')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    @endcan
+                </div>
+            </div>
+
             {{-- Описание --}}
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">

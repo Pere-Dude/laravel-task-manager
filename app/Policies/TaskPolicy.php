@@ -54,4 +54,9 @@ class TaskPolicy
     {
         return $user->hasRole('admin');
     }
+
+    public function manageObservers(User $user, Task $task): bool
+    {
+        return $user->hasAnyRole(['admin', 'manager', 'executor']);
+    }
 }

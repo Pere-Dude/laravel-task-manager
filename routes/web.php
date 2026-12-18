@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Admin\UserStatusController;
 use App\Http\Controllers\InvitationAcceptController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\ObserverController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskStatusController;
@@ -36,6 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/tasks/{task}/status', [TaskStatusController::class, 'update'])->middleware('throttle:20,1')->name('tasks.status.update');
 
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+
+    Route::post('/tasks/{task}/observers', [ObserverController::class, 'store'])->name('tasks.observers.store');
+    Route::delete('/tasks/{task}/observers/{user}', [ObserverController::class, 'destroy'])->name('tasks.observers.destroy');
 });
 
 // Публичные (гость)

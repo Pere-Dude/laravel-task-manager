@@ -70,4 +70,12 @@ return [
     'deleted_by' => 'Удалил',
     'deleted_at' => 'Удалено',
     'actions' => 'Действия',
+
+    'observers' => 'Наблюдатели',
+    'no_observers' => 'Наблюдателей пока нет.',
+    'add_observer' => 'Добавить наблюдателя',
+    'remove_observer' => 'Убрать наблюдателя',
+    'select_observer' => 'Выберите пользователя...',
+    'observer_added' => 'Наблюдатель добавлен.',
+    'observer_removed' => 'Наблюдатель убран.',
 ];

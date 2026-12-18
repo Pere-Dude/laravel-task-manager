@@ -70,4 +70,12 @@ return [
     'deleted_by' => 'Deleted by',
     'deleted_at' => 'Deleted at',
     'actions' => 'Actions',
+
+    'observers' => 'Observers',
+    'no_observers' => 'No observers yet.',
+    'add_observer' => 'Add observer',
+    'remove_observer' => 'Remove observer',
+    'select_observer' => 'Select user...',
+    'observer_added' => 'Observer added.',
+    'observer_removed' => 'Observer removed.',
 ];
