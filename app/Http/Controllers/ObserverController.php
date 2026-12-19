@@ -12,7 +12,7 @@ class ObserverController extends Controller
     public function store(StoreObserverRequest $request, Task $task): RedirectResponse
     {
         $task->observers()->syncWithoutDetaching([$request->validated('user_id')]);
-        //TODO: event ObserverAdded
+        // TODO: event ObserverAdded
 
         return back()->with('success', __('task.observer_added'));
     }
@@ -21,7 +21,7 @@ class ObserverController extends Controller
     {
         $this->authorize('manageObservers', $task);
         $task->observers()->detach($user->id);
-        //TODO: event ObserverRemoved
+        // TODO: event ObserverRemoved
 
         return back()->with('success', __('task.observer_removed'));
     }

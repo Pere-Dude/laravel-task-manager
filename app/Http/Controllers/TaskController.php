@@ -90,6 +90,16 @@ class TaskController extends Controller
             'author',
             'assignee',
             'observers',
+            'comments' => fn ($q) => $q->getQuery()->withTrashed()->with([
+                'user', 'parent',
+                'children' => fn ($q) => $q->getQuery()->withTrashed()->with([
+                    'user',
+                    'children' => fn ($q) => $q->getQuery()->withTrashed()->with([
+                        'user',
+                        'children' => fn ($q) => $q->getQuery()->withTrashed()->with('user'),
+                    ]),
+                ]),
+            ]),
         ]);
 
         $statuses = TaskStatus::cases();

@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\TaskTrashController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Admin\UserStatusController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CommentThreadController;
 use App\Http\Controllers\InvitationAcceptController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ObserverController;
@@ -40,6 +42,11 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/tasks/{task}/observers', [ObserverController::class, 'store'])->name('tasks.observers.store');
     Route::delete('/tasks/{task}/observers/{user}', [ObserverController::class, 'destroy'])->name('tasks.observers.destroy');
+
+    Route::post('/tasks/{task}/comments', [CommentController::class, 'store'])->middleware('throttle:10,1')->name('comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+    Route::get('/comments/{comment}/thread', [CommentThreadController::class, 'show'])->name('comments.thread');
+    Route::post('/comments/{comment}/thread', [CommentThreadController::class, 'store'])->name('comments.thread.store');
 });
 
 // Публичные (гость)

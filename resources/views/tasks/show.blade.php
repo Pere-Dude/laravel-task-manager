@@ -168,6 +168,48 @@
                 </div>
             </div>
 
+            {{-- Комментарии--}}
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="text-lg font-semibold mb-4">{{ __('task.comments') }}</h3>
+                    @can('create', [App\Models\Comment::class, $task])
+                        <form method="POST" action="{{ route('comments.store', $task) }}" class="mb-6 space-y-2">
+                            @csrf
+                            <textarea name="body" rows="3" required
+                                    class="w-full border-gray-300 rounded dark:bg-gray-700 dark:text-gray-100"
+                                    placeholder="{{ __('comment.add') }}...">{{ old('body') }}</textarea>
+                            @error('body')
+                                <p class="text-red-600 text-sm">{{ $message }}</p>
+                            @enderror
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">
+                                {{ __('comment.add') }}
+                            </button>
+                        </form>
+                    @else
+                        @if($task->status === \App\Enums\TaskStatus::Draft)
+                            <p class="text-gray-400 italic mb-4">{{ __('comment.draft_not_allowed') }}</p>
+                        @endif
+                    @endcan
+
+                    @if($task->comments->isEmpty())
+                        @if($task->status !== \App\Enums\TaskStatus::Draft)
+                            <p class="text-gray-400 italic">{{ __('comment.no_comments') }}</p>
+                        @endif
+                    @else
+                        <div class="space-y-4">
+                            @foreach($task->comments->whereNull('parent_id') as $rootComment)
+                                @include('comments.partials.node', [
+                                    'comment' => $rootComment,
+                                    'depth' => 0,
+                                    'maxDepth' => 2,
+                                    'task' => $task,
+                                    'formAction' => route('comments.store', $task),
+                                ])
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>

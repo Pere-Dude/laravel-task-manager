@@ -8,3 +8,9 @@ parameters:
         - routes/
 
     level: 5
+
+
+    ignoreErrors:
+        # Larastan doesn't recognize withTrashed() on generic Builder.
+        # Runtime works (SoftDeletes trait adds it).
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder.*::withTrashed\(\)#'
