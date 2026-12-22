@@ -140,7 +140,7 @@ class TaskController extends Controller
     public function update(UpdateTaskRequest $request, Task $task, TaskService $service): RedirectResponse
     {
         try {
-            $task = $service->update($task, $request->validated());
+            $task = $service->update($task, $request->validated(), $request->user());
         } catch (CannotAssignObserverException) {
             return back()->withInput()
                 ->withErrors(['assignee_id' => __('task.cannot_assign_observer')]);

@@ -12,7 +12,7 @@ class StoreCommentRequest extends FormRequest
     public function authorize(): bool
     {
         $task = $this->getTask();
-        if (!$task) {
+        if (! $task) {
             return false;
         }
 
@@ -38,7 +38,7 @@ class StoreCommentRequest extends FormRequest
         if ($task = $this->route('task')) {
             return $task;
         }
-        
+
         if ($comment = $this->route('comment')) {
             return $comment->task;
         }

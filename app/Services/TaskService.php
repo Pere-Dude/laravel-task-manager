@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Enums\TaskStatus;
+use App\Events\TaskAssigned;
+use App\Events\TaskStatusChanged;
 use App\Exceptions\CannotAssignObserverException;
 use App\Models\Task;
 use App\Models\User;
@@ -33,12 +35,14 @@ class TaskService
             ...$data,
         ]);
 
-        // TODO: event(new TaskAssigned($task)); — итерация 8 (notifications)
+        if ($task->assignee_id) {
+            event(new TaskAssigned($task, $author));
+        }
 
         return $task;
     }
 
-    public function update(Task $task, array $data): Task
+    public function update(Task $task, array $data, User $actor): Task
     {
         if (array_key_exists('assignee_id', $data) && $data['assignee_id'] !== null) {
             $assignee = User::find($data['assignee_id']);
@@ -53,11 +57,11 @@ class TaskService
         $task->update($data);
 
         if ($task->assignee_id !== $oldAssignee) {
-            // TODO: event(new TaskAssigned($task));
+            event(new TaskAssigned($task, $actor));
         }
 
         if ($task->status !== $oldStatus) {
-            // TODO: event(new TaskStatusChanged($task));
+            event(new TaskStatusChanged($task, $oldStatus, $task->status, $actor));
         }
 
         return $task->fresh();
@@ -70,7 +74,7 @@ class TaskService
         $task->update(['status' => $newStatus]);
 
         if ($task->status !== $oldStatus) {
-            // TODO: event(new TaskStatusChanged($task));
+            event(new TaskStatusChanged($task, $oldStatus, $newStatus, $actor));
         }
 
         return $task->fresh();

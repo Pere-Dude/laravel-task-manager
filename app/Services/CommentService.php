@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Events\CommentAdded;
+use App\Events\CommentReplied;
 use App\Exceptions\CommentDepthExceededException;
 use App\Models\Comment;
 use App\Models\Task;
@@ -19,6 +21,7 @@ class CommentService
 
     public function create(Task $task, User $author, array $data, int $maxDepth = 2): Comment
     {
+        $parent = null;
         if (isset($data['parent_id'])) {
             $parent = Comment::find($data['parent_id']);
             if ($parent->depth() >= $maxDepth) {
@@ -33,7 +36,11 @@ class CommentService
             'body' => $data['body'],
         ]);
 
-        // TODO: event CommentAdded/CommentReplied
+        event(new CommentAdded($comment));
+
+        if ($parent) {
+            event(new CommentReplied($comment, $parent));
+        }
 
         return $comment;
     }
