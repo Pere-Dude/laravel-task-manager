@@ -77,4 +77,14 @@ class Comment extends Model
     {
         return $this->children()->exists();
     }
+
+    public function root(): self
+    {
+        $current = $this;
+        while ($current && $current->parent_id !== null) {
+            $current = $current->parent;
+        }
+
+        return $current ?? $this;
+    }
 }

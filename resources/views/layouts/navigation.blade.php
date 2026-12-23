@@ -36,22 +36,71 @@
                 </div>
             </div>
 
-            <div style="margin-left: auto;">
-                <form method="POST" action="{{ route('locale.update', 'en') }}" class="inline">
-                    @csrf
-                    <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'en' ? 'font-bold underline' : '' }}">
-                        EN
-                    </button>
-                </form>
+            <div style="margin-left: auto; display: flex;">
+                <div>
+                    <form method="POST" action="{{ route('locale.update', 'en') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'en' ? 'font-bold underline' : '' }}">
+                            EN
+                        </button>
+                    </form>
 
-                <form method="POST" action="{{ route('locale.update', 'ru') }}" class="inline">
-                    @csrf
-                    <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'ru' ? 'font-bold underline' : '' }}">
-                        RU
-                    </button>
-                </form>
+                    <form method="POST" action="{{ route('locale.update', 'ru') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="text-sm text-gray-500 hover:text-gray-700 {{ app()->getLocale() === 'ru' ? 'font-bold underline' : '' }}">
+                            RU
+                        </button>
+                    </form>
 
-                <div>Current locale: {{ app()->getLocale() }}</div>
+                    <div>{{ __('common.Current_locale') }}: {{ app()->getLocale() }}</div>
+                </div>
+
+                {{-- Notification Bell --}}
+                <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                    <button @click="open = !open" class="relative p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        
+                        @if(auth()->user()->unreadNotifications()->count() > 0)
+                            <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
+                                {{ auth()->user()->unreadNotifications()->count() }}
+                            </span>
+                        @endif
+                    </button>
+
+                    {{-- Dropdown --}}
+                    <div x-show="open" x-cloak class="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50">
+                        <div class="p-3 border-b flex justify-between items-center">
+                            <span class="font-semibold">{{ __('notification.title') }}</span>
+                            @if(auth()->user()->unreadNotifications()->count() > 0)
+                                <form method="POST" action="{{ route('notifications.readAll') }}" class="inline">
+                                    @csrf
+                                    <button type="submit" class="text-xs text-blue-600 hover:underline">
+                                        {{ __('notification.mark_all_read') }}
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+
+                        <div class="max-h-96 overflow-y-auto">
+                            @forelse(auth()->user()->notifications()->latest()->limit(10)->get() as $notification)
+                                <div class="p-3 border-b {{ $notification->read_at ? 'bg-gray-50 dark:bg-gray-700' : 'bg-blue-50 dark:bg-gray-600' }}">
+                                    @include('notifications.partials.item', ['notification' => $notification])
+                                </div>
+                            @empty
+                                <p class="p-3 text-center text-gray-500">{{ __('notification.none') }}</p>
+                            @endforelse
+                        </div>
+
+                        <div class="p-3 text-center">
+                            <a href="{{ route('notifications.index') }}" class="text-sm text-blue-600 hover:underline">
+                                {{ __('notification.view_all') }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Settings Dropdown -->

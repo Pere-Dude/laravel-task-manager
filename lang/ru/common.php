@@ -13,4 +13,5 @@ return [
     'Submit' => 'Отправить',
     'Cancel' => 'Отмена',
     'Back to login' => 'Вернуться к входу',
+    'Current_locale' => 'Текущий язык',
 ];

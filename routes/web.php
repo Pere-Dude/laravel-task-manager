@@ -8,6 +8,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CommentThreadController;
 use App\Http\Controllers\InvitationAcceptController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ObserverController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
@@ -47,6 +48,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
     Route::get('/comments/{comment}/thread', [CommentThreadController::class, 'show'])->name('comments.thread');
     Route::post('/comments/{comment}/thread', [CommentThreadController::class, 'store'])->name('comments.thread.store');
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
 });
 
 // Публичные (гость)

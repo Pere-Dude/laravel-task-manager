@@ -19,8 +19,9 @@ class CommentService
         //
     }
 
-    public function create(Task $task, User $author, array $data, int $maxDepth = 2): Comment
+    public function create(Task $task, User $author, array $data, ?int $maxDepth = null): Comment
     {
+        $maxDepth = $maxDepth ?? config('comments.max_depth', 2);
         $parent = null;
         if (isset($data['parent_id'])) {
             $parent = Comment::find($data['parent_id']);

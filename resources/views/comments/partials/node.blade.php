@@ -5,7 +5,7 @@
     $formAction = $formAction ?? route('comments.store', $task);
 @endphp
 
-<div class="border-l-2 border-gray-200 dark:border-gray-700 pl-4 {{ $depth > 0 ? 'mt-3' : '' }}">
+<div id="comment-{{ $comment->id }}" class="border-l-2 border-gray-200 dark:border-gray-700 pl-4 {{ $depth > 0 ? 'mt-3' : '' }}">
     <div class="flex items-center gap-2 text-sm mb-1">
         <span class="font-semibold text-gray-800 dark:text-gray-200">
             {{ $comment->user->name }}
@@ -65,13 +65,15 @@
     @endif
 
     {{-- Рекурсивный рендер childs --}}
-    @foreach($comment->children as $child)
-        @include('comments.partials.node', [
-            'comment' => $child,
-            'depth' => $depth + 1,
-            'maxDepth' => $maxDepth,
-            'task' => $task,
-            'formAction' => $formAction,
-        ])
-    @endforeach
+    @if(! $isAtMaxDepth)
+        @foreach($comment->children as $child)
+            @include('comments.partials.node', [
+                'comment' => $child,
+                'depth' => $depth + 1,
+                'maxDepth' => $maxDepth,
+                'task' => $task,
+                'formAction' => $formAction,
+            ])
+        @endforeach
+    @endif
 </div>

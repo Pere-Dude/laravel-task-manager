@@ -94,18 +94,16 @@ class TaskController extends Controller
                 'user', 'parent',
                 'children' => fn ($q) => $q->getQuery()->withTrashed()->with([
                     'user',
-                    'children' => fn ($q) => $q->getQuery()->withTrashed()->with([
-                        'user',
-                        'children' => fn ($q) => $q->getQuery()->withTrashed()->with('user'),
-                    ]),
+                    'children' => fn ($q) => $q->getQuery()->withTrashed()->with('user'),
                 ]),
             ]),
         ]);
 
         $statuses = TaskStatus::cases();
         $users = User::where('is_active', true)->get();
+        $maxDepth = config('comments.max_depth', 2);
 
-        return view('tasks.show', compact('task', 'statuses', 'users'));
+        return view('tasks.show', compact('task', 'statuses', 'users', 'maxDepth'));
     }
 
     public function store(StoreTaskRequest $request, TaskService $service): RedirectResponse

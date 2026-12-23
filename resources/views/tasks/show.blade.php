@@ -201,7 +201,7 @@
                                 @include('comments.partials.node', [
                                     'comment' => $rootComment,
                                     'depth' => 0,
-                                    'maxDepth' => 2,
+                                    'maxDepth' => $maxDepth,
                                     'task' => $task,
                                     'formAction' => route('comments.store', $task),
                                 ])
