@@ -14,4 +14,5 @@ return [
     'Cancel' => 'Cancel',
     'Back to login' => 'Back to login',
     'Current_locale' => 'Current locale',
+    'Actions' => 'Actions',
 ];

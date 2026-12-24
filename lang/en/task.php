@@ -15,6 +15,13 @@ return [
         'high' => 'High',
         'critical' => 'Critical',
     ],
+    'activity' => [
+        'task_created' => 'Task created',
+        'status_changed' => 'Status changed',
+        'assignee_changed' => 'Assignee changed',
+        'task_deleted' => 'Task deleted',
+        'task_restored' => 'Task restored',
+    ],
     'index_title' => 'Tasks',
     'new_task' => 'New task',
     'tab_all' => 'All',
@@ -78,4 +85,9 @@ return [
     'select_observer' => 'Select user...',
     'observer_added' => 'Observer added.',
     'observer_removed' => 'Observer removed.',
+
+    'history_title' => 'History',
+    'back_to_task' => 'Back to task',
+    'no_history' => 'No history yet.',
+    'system' => 'System',
 ];

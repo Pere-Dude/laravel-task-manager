@@ -61,6 +61,12 @@ class InvitationController extends Controller
             return back()->withErrors(['accepted_at' => __('invitation.cannot_revoke_accepted')]);
         }
 
+        activity()
+            ->causedBy(request()->user())
+            ->performedOn($invitation)
+            ->event('revoked')
+            ->log('Invitation revoked');
+
         $invitation->delete();
 
         return back()->with('success', __('invitation.revoked_success'));

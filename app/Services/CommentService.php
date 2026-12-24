@@ -43,13 +43,24 @@ class CommentService
             event(new CommentReplied($comment, $parent));
         }
 
+        activity()
+            ->causedBy($author)
+            ->performedOn($comment)
+            ->event('created')
+            ->withProperties(['task_id' => $task->id])
+            ->log('Comment added');
+
         return $comment;
     }
 
-    public function delete(Comment $comment): void
+    public function delete(Comment $comment, User $actor): void
     {
         $comment->delete();
 
-        // TODO: event CommentDeleted
+        activity()
+            ->causedBy($actor)
+            ->performedOn($comment)
+            ->event('deleted')
+            ->log('Comment deleted');
     }
 }

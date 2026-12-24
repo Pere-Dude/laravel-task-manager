@@ -24,6 +24,16 @@ class UserService
         }
 
         $target->syncRoles([$newRole]);
+
+        activity()
+            ->causedBy($actor)
+            ->performedOn($target)
+            ->event('role_changed')
+            ->withProperties([
+                'old' => $target->getRoleNames()->first(),
+                'new' => $newRole->name,
+            ])
+            ->log('Role changed');
     }
 
     public function hasAnyTasks(User $user): bool
@@ -50,17 +60,29 @@ class UserService
         }
     }
 
-    public function deactivate(User $target): void
+    public function deactivate(User $target, User $actor): void
     {
         $this->ensureNotLastAdmin($target);
 
         $target->update(['is_active' => false]);
 
         DB::table('sessions')->where('user_id', $target->id)->delete();
+
+        activity()
+            ->causedBy($actor)
+            ->performedOn($target)
+            ->event('deactivated')
+            ->log('User deactivated');
     }
 
-    public function activate(User $target): void
+    public function activate(User $target, User $actor): void
     {
         $target->update(['is_active' => true]);
+
+        activity()
+            ->causedBy($actor)
+            ->performedOn($target)
+            ->event('activated')
+            ->log('User activated');
     }
 }

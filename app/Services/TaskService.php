@@ -39,6 +39,13 @@ class TaskService
             event(new TaskAssigned($task, $author));
         }
 
+        // логирование
+        activity()
+            ->causedBy($author)
+            ->performedOn($task)
+            ->event('created')
+            ->log(__('task.activity.task_created'));
+
         return $task;
     }
 
@@ -64,6 +71,34 @@ class TaskService
             event(new TaskStatusChanged($task, $oldStatus, $task->status, $actor));
         }
 
+        // логирование
+        if ($task->status !== $oldStatus) {
+            activity()
+                ->causedBy($actor)
+                ->performedOn($task)
+                ->event('status_changed')
+                ->withProperties([
+                    'old' => $oldStatus->value,
+                    'new' => $task->status->value,
+                ])
+                ->log(__('task.activity.status_changed'));
+        }
+
+        if ($task->assignee_id !== $oldAssignee) {
+            $oldAssigneeUser = $oldAssignee ? User::find($oldAssignee) : null;
+            $newAssigneeUser = $task->assignee_id ? User::find($task->assignee_id) : null;
+
+            activity()
+                ->causedBy($actor)
+                ->performedOn($task)
+                ->event('assignee_changed')
+                ->withProperties([
+                    'old' => $oldAssigneeUser->name ?? '-',
+                    'new' => $newAssigneeUser->name ?? '-',
+                ])
+                ->log(__('task.activity.assignee_changed'));
+        }
+
         return $task->fresh();
     }
 
@@ -77,6 +112,14 @@ class TaskService
             event(new TaskStatusChanged($task, $oldStatus, $newStatus, $actor));
         }
 
+        // логирование
+        activity()
+            ->causedBy($actor)
+            ->performedOn($task)
+            ->event('status_changed')
+            ->withProperties(['old' => $oldStatus->value, 'new' => $newStatus->value])
+            ->log(__('task.activity.status_changed'));
+
         return $task->fresh();
     }
 
@@ -84,13 +127,23 @@ class TaskService
     {
         $task->update(['deleted_by_id' => $actor->id]);
         $task->delete();
-        // TODO: event(new TaskDeleted($task, $actor)); — итерация 8
+
+        activity()
+            ->causedBy($actor)
+            ->performedOn($task)
+            ->event('deleted')
+            ->log(__('task.activity.task_deleted'));
     }
 
-    public function restore(Task $task): void
+    public function restore(Task $task, User $actor): void
     {
         $task->restore();
         $task->update(['deleted_by_id' => null]);
-        // TODO: event(new TaskRestored($task)); — итерация 8
+
+        activity()
+            ->causedBy($actor)
+            ->performedOn($task)
+            ->event('restored')
+            ->log(__('task.activity.task_restored'));
     }
 }

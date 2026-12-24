@@ -29,4 +29,6 @@ return [
     'filter_expired' => 'Expired only',
     'filter_accepted' => 'Accepted only',
     'no_invitations' => 'No invitations found',
+    'revoke' => 'Revoke',
+    'confirm_revoke' => 'Revoke this invitation?',
 ];

@@ -15,6 +15,15 @@ return [
         'high' => 'Высокий',
         'critical' => 'Критический',
     ],
+    'activity' => [
+        'task_created' => 'Задача создана',
+        'status_changed' => 'Статус изменён',
+        'assignee_changed' => 'Исполнитель изменён',
+        'task_deleted' => 'Задача удалена',
+        'task_restored' => 'Задача восстановлена',
+        'comment_added' => 'Комментарий добавлен',
+        'comment_deleted' => 'Комментарий удалён',
+    ],
     'index_title' => 'Задачи',
     'new_task' => 'Новая задача',
     'tab_all' => 'Все',
@@ -78,4 +87,9 @@ return [
     'select_observer' => 'Выберите пользователя...',
     'observer_added' => 'Наблюдатель добавлен.',
     'observer_removed' => 'Наблюдатель убран.',
+
+    'history_title' => 'История',
+    'back_to_task' => 'Назад к задаче',
+    'no_history' => 'Истории пока нет.',
+    'system' => 'Система',
 ];

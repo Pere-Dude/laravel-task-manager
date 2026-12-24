@@ -38,6 +38,7 @@
                                 <th class="text-left py-2">{{ __('common.Email') }}</th>
                                 <th class="text-left py-2">{{ __('common.Role') }}</th>
                                 <th class="text-left py-2">{{ __('common.Status') }}</th>
+                                <th class="text-left py-2">{{ __('common.Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -52,6 +53,18 @@
                                             {{ __('invitation.status_expired')}}
                                         @else
                                             {{ __('invitation.status_active')}}
+                                        @endif
+                                    </td>
+                                    <td class="py-2">
+                                        @if($invitation->accepted_at === null)
+                                            <form method="POST" action="{{ route('admin.invitations.destroy', $invitation) }}" class="inline"
+                                                x-data @submit.prevent="if (confirm('{{ __('invitation.confirm_revoke') }}')) $el.submit()">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-red-600 hover:text-red-800 text-sm">
+                                                    {{ __('invitation.revoke') }}
+                                                </button>
+                                            </form>
                                         @endif
                                     </td>
                                 </tr>

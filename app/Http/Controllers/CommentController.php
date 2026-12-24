@@ -8,6 +8,7 @@ use App\Models\Comment;
 use App\Models\Task;
 use App\Services\CommentService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class CommentController extends Controller
 {
@@ -22,10 +23,10 @@ class CommentController extends Controller
         return back()->with('success', __('comment.created_success'));
     }
 
-    public function destroy(Comment $comment, CommentService $service): RedirectResponse
+    public function destroy(Request $request, Comment $comment, CommentService $service): RedirectResponse
     {
         $this->authorize('delete', $comment);
-        $service->delete($comment);
+        $service->delete($comment, $request->user());
 
         return back()->with('success', __('comment.deleted_success'));
     }

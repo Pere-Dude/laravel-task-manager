@@ -18,9 +18,9 @@ class UserStatusController extends Controller
     ): RedirectResponse {
         try {
             if ($request->validated('is_active')) {
-                $userService->activate($user);
+                $userService->activate($user, $request->user());
             } else {
-                $userService->deactivate($user);
+                $userService->deactivate($user, $request->user());
             }
         } catch (CannotDeleteLastAdminException) {
             return back()->withErrors([

@@ -22,13 +22,22 @@ class InvitationService
 
         Role::findByName($roleName);
 
-        return Invitation::create([
+        $invitation = Invitation::create([
             'email' => $email,
             'role' => $roleName,
             'token' => Str::random(64),
             'created_by_id' => $creator->id,
             'expires_at' => now()->addDays(config('invitations.ttl_days')),
         ]);
+
+        activity()
+            ->causedBy($creator)
+            ->performedOn($invitation)
+            ->event('created')
+            ->withProperties(['email' => $email, 'role' => $roleName])
+            ->log('Invitation created');
+
+        return $invitation;
     }
 
     public function validateToken(string $token): Invitation
@@ -77,6 +86,12 @@ class InvitationService
             $user->forceFill(['email_verified_at' => now()])->save();
 
             $invitation->update(['accepted_at' => now()]);
+
+            activity()
+                ->causedBy($user)
+                ->performedOn($invitation)
+                ->event('accepted')
+                ->log('Invitation accepted');
 
             return $user;
         });

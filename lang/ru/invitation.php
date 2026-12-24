@@ -29,4 +29,6 @@ return [
     'filter_expired' => 'Только просроченные',
     'filter_accepted' => 'Только подтверждённые',
     'no_invitations' => 'Приглашений не найдено',
+    'revoke' => 'Отозвать',
+    'confirm_revoke' => 'Отозвать это приглашение?',
 ];
